@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.9);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px 15px 0 0;
+            margin-bottom: 2rem;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .result-card {
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .positive {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+            color: white;
+        }
+        .negative {
+            background: linear-gradient(135deg, #51cf66 0%, #6bcf7f 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="header text-center">
+                        <h1 class="mb-0">❤️ Heart Disease Prediction</h1>
+                        <p class="mb-0 mt-2">Enter patient details to predict heart disease risk</p>
+                    </div>
+                    
+                    <div class="card-body p-4">
+                        <form id="predictionForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Age</label>
+                                    <input type="number" class="form-control" name="age" min="18" max="100" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Sex</label>
+                                    <select class="form-select" name="sex" required>
+                                        <option value="">Select</option>
+                                        <option value="1">Male</option>
+                                        <option value="0">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Chest Pain Type</label>
+                                    <select class="form-select" name="chest_pain_type" required>
+                                        <option value="">Select</option>
+                                        <option value="1">Typical Angina</option>
+                                        <option value="2">Atypical Angina</option>
+                                        <option value="3">Non-Anginal Pain</option>
+                                        <option value="4">Asymptomatic</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Resting Blood Pressure (mm Hg)</label>
+                                    <input type="number" class="form-control" name="resting_bp_s" min="80" max="200" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Cholesterol (mg/dl)</label>
+                                    <input type="number" class="form-control" name="cholesterol" min="100" max="600" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Fasting Blood Sugar > 120 mg/dl</label>
+                                    <select class="form-select" name="fasting_blood_sugar" required>
+                                        <option value="">Select</option>
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Resting ECG</label>
+                                    <select class="form-select" name="resting_ecg" required>
+                                        <option value="">Select</option>
+                                        <option value="0">Normal</option>
+                                        <option value="1">ST-T Wave Abnormality</option>
+                                        <option value="2">Left Ventricular Hypertrophy</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Max Heart Rate</label>
+                                    <input type="number" class="form-control" name="max_heart_rate" min="60" max="220" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Exercise Induced Angina</label>
+                                    <select class="form-select" name="exercise_angina" required>
+                                        <option value="">Select</option>
+                                        <option value="1">Yes</option>
+                                        <option value="0">No</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Oldpeak (ST Depression)</label>
+                                    <input type="number" class="form-control" name="oldpeak" step="0.1" min="0" max="10" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">ST Slope</label>
+                                <select class="form-select" name="st_slope" required>
+                                    <option value="">Select</option>
+                                    <option value="1">Upsloping</option>
+                                    <option value="2">Flat</option>
+                                    <option value="3">Downsloping</option>
+                                </select>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <span id="loadingSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+                                    Predict Heart Disease Risk
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div id="result" class="mt-4" style="display: none;">
+                            <div class="result-card" id="resultCard">
+                                <h4 id="resultTitle"></h4>
+                                <p id="resultText" class="mb-0"></p>
+                                <p id="probabilityText" class="mb-0 mt-2"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('predictionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Convert categorical values
+            const features = [
+                parseFloat(data.age),
+                parseFloat(data.resting_bp_s),
+                parseFloat(data.cholesterol),
+                parseFloat(data.max_heart_rate),
+                parseFloat(data.oldpeak),
+                parseFloat(data.sex),
+                parseFloat(data.chest_pain_type) === 2 ? 1 : 0,
+                parseFloat(data.chest_pain_type) === 3 ? 1 : 0,
+                parseFloat(data.chest_pain_type) === 4 ? 1 : 0,
+                parseFloat(data.fasting_blood_sugar),
+                parseFloat(data.resting_ecg) === 1 ? 1 : 0,
+                parseFloat(data.resting_ecg) === 2 ? 1 : 0,
+                parseFloat(data.exercise_angina),
+                parseFloat(data.st_slope) === 1 ? 1 : 0,
+                parseFloat(data.st_slope) === 2 ? 1 : 0,
+                parseFloat(data.st_slope) === 3 ? 1 : 0
+            ];
+            
+            const payload = { features: features };
+            
+            document.getElementById('loadingSpinner').classList.remove('d-none');
+            document.getElementById('result').style.display = 'none';
+            
+            try {
+                const response = await fetch('http://localhost:5000/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                
+                if (result.error) {
+                    throw new Error(result.error);
+                }
+                
+                const resultCard = document.getElementById('resultCard');
+                const resultTitle = document.getElementById('resultTitle');
+                const resultText = document.getElementById('resultText');
+                const probabilityText = document.getElementById('probabilityText');
+                
+                if (result.prediction === 1) {
+                    resultCard.className = 'result-card positive';
+                    resultTitle.textContent = '⚠️ High Risk Detected';
+                    resultText.textContent = 'This patient shows signs of potential heart disease.';
+                } else {
+                    resultCard.className = 'result-card negative';
+                    resultTitle.textContent = '✅ Low Risk';
+                    resultText.textContent = 'This patient appears to have low risk of heart disease.';
+                }
+                
+                probabilityText.textContent = `Risk Probability: ${(result.probability * 100).toFixed(1)}%`;
+                document.getElementById('result').style.display = 'block';
+                
+            } catch (error) {
+                alert('Error: ' + error.message);
+            } finally {
+                document.getElementById('loadingSpinner').classList.add('d-none');
+            }
+        });
+    </script>
+</body>
+</html>
