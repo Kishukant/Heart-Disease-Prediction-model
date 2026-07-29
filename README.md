@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Heart Disease Prediction Project
 
 This project is a web application that predicts the risk of heart disease based on user input. It uses a machine learning model to make predictions and provides a user-friendly interface for input.
@@ -47,3 +48,7 @@ Send a POST request to `/predict` with JSON data:
 Use `test_prediction.py` to test the prediction endpoint:
 ```bash
 python test_prediction.py
+=======
+# Heart-Disease-Prediction-model
+ML model that determines heart health based on few inputs.
+>>>>>>> 79591e5026bef65d2f729cd054439e180836a1fd
